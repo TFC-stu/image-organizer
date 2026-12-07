@@ -69,12 +69,26 @@ python image_organizer.py
 将 `image_organizer.exe` 和 `_internal\` 文件夹放到同一目录，双击运行。
 
 ### 配置模型服务
-1. 启动本地视觉模型（llama.cpp）：
+
+程序需要一个 OpenAI 兼容的视觉模型服务。以 llama.cpp 为例：
+
+1. **启动视觉模型服务**：
    ```bash
-   # 参见 启动模型服务.bat
+   llama.exe serve -m 模型.gguf --mmproj 多模态投影.gguf -ngl 33 -c 65536 --host 0.0.0.0 --port 8080
    ```
+   参数说明：
+   - `serve` — 启动 HTTP API 服务
+   - `--mmproj` — 多模态投影文件（图片识别）
+   - `-ngl 33` — 全部层放 GPU
+   - `-c 65536` — 64K 上下文
+   - `--port 8080` — API 端口
+
+   也可以用 `启动模型服务.bat` 一键启动（按你的环境修改脚本里的路径）。
+
 2. 在程序顶部填入模型服务器地址（默认 `http://localhost:8080/v1`）
 3. 点击"测试连接"确认服务可用
+
+也支持任何 OpenAI 兼容 API（如 GLM-4V 等云端视觉模型）。
 
 ## 操作流程
 
