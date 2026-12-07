@@ -65,8 +65,6 @@ pip install -r requirements.txt  # pillow, send2trash
 python image_organizer.py
 ```
 
-### 使用打包版
-将 `image_organizer.exe` 和 `_internal\` 文件夹放到同一目录，双击运行。
 
 ### 配置模型服务
 
