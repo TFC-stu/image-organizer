@@ -1,0 +1,10 @@
+__pycache__/
+_internal/
+*.exe
+*.spec
+image_organizer_config.json
+clean_log.py
+recover_log_results.py
+restore_backup.py
+*.log
+*.bak
